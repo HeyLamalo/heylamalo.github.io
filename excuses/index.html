@@ -12,29 +12,31 @@
 <style>
 *{box-sizing:border-box}
 body{margin:0;background:#7FD6DC url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='320' height='320' fill='%2360C3CC'%3E%3Cdefs%3E%3Cpath id='s' d='M-2.4 0Q0 2.6 2.4 0L.4-18Q0-19-.4-18z'/%3E%3C/defs%3E%3Cg transform='translate(25 33) rotate(202)'%3E%3Cuse href='%23s' transform='rotate(-24)'/%3E%3Cuse href='%23s' transform='translate(2 0) rotate(24)'/%3E%3C/g%3E%3Cg transform='translate(67 139) rotate(10)'%3E%3Cuse href='%23s' transform='rotate(-24)'/%3E%3Cuse href='%23s' transform='translate(2 0) rotate(24)'/%3E%3C/g%3E%3Cg transform='translate(33 288) rotate(30)'%3E%3Cuse href='%23s' transform='rotate(-24)'/%3E%3Cuse href='%23s' transform='translate(2 0) rotate(24)'/%3E%3C/g%3E%3Cg transform='translate(131 55) rotate(141)'%3E%3Cuse href='%23s' transform='rotate(-24)'/%3E%3Cuse href='%23s' transform='translate(2 0) rotate(24)'/%3E%3C/g%3E%3Cg transform='translate(190 177) rotate(134)'%3E%3Cuse href='%23s' transform='rotate(-24)'/%3E%3Cuse href='%23s' transform='translate(2 0) rotate(24)'/%3E%3C/g%3E%3Cg transform='translate(130 289) rotate(328)'%3E%3Cuse href='%23s' transform='rotate(-24)'/%3E%3Cuse href='%23s' transform='translate(2 0) rotate(24)'/%3E%3C/g%3E%3Cg transform='translate(268 69) rotate(99)'%3E%3Cuse href='%23s' transform='rotate(-24)'/%3E%3Cuse href='%23s' transform='translate(2 0) rotate(24)'/%3E%3C/g%3E%3Cg transform='translate(264 149) rotate(190)'%3E%3Cuse href='%23s' transform='rotate(-24)'/%3E%3Cuse href='%23s' transform='translate(2 0) rotate(24)'/%3E%3C/g%3E%3Cg transform='translate(230 272) rotate(343)'%3E%3Cuse href='%23s' transform='rotate(-24)'/%3E%3Cuse href='%23s' transform='translate(2 0) rotate(24)'/%3E%3C/g%3E%3C/svg%3E") 50% 0/320px;color:#1E2430;font:18px/1.5 system-ui,"Segoe UI",Arial,sans-serif}
-main{max-width:460px;margin:auto;padding:16px 16px 32px;text-align:center}
-h1{margin:0;font-size:34px;line-height:1.2}
-main>p{margin:4px 0 0}
+/* --m is the machine's size. Everything down to the share bar takes about 338px, the machine gets the rest of the first screen. */
+main{--m:min(100vw,460px);max-width:460px;margin:auto;padding:10px 16px 24px;text-align:center}
+@supports(height:1svh){main{--m:min(100vw,460px,max(210px,(100svh - var(--rest,338px))/.854))}}
+h1{margin:0;font-size:30px;line-height:1.2}
+main>p{margin:0}
 canvas,.still{display:block;width:100%;aspect-ratio:1}
 canvas{cursor:pointer;position:relative;pointer-events:none}
 .ready canvas{pointer-events:auto}
 .still{position:absolute;top:0;left:0}
 .ready .still{display:none}
-.stage{position:relative;margin:-52px -16px -6px}
+.stage{position:relative;width:var(--m);margin:calc(var(--m)*-.13) calc(50% - var(--m)/2) calc(var(--m)*-.016)}
 button{border:0;font:inherit;font-weight:700;cursor:pointer}
-#go{display:block;width:100%;border-radius:14px;padding:14px;transition:transform .08s,box-shadow .08s;position:relative;background:linear-gradient(#E0453B,#C92F27 55%);color:#fff;font-size:24px;box-shadow:inset 0 2px 1px #fff6,0 7px 0 #8E1C16,0 12px 14px #0b4a5255}
+#go{display:block;width:100%;border-radius:14px;padding:9px;transition:transform .08s,box-shadow .08s;position:relative;background:linear-gradient(#E0453B,#C92F27 55%);color:#fff;font-size:24px;box-shadow:inset 0 2px 1px #fff6,0 7px 0 #8E1C16,0 12px 14px #0b4a5255}
 #go:active,#go:disabled{transform:translateY(5px);box-shadow:inset 0 2px 1px #fff6,0 2px 0 #8E1C16,0 4px 6px #0b4a5255}
 #go:disabled{cursor:default}
-#odds{margin:18px 0 0;font-size:16px}
-#out{min-height:150px;margin:22px 0 12px;background:#fff;border-radius:20px 20px 20px 4px;padding:18px;font-size:21px;text-align:start;display:flex;align-items:center}
-.win #out{font-size:44px;font-weight:700;flex-direction:column;justify-content:center}
+#odds{margin:16px 0 0;font-size:16px}
+#out{min-height:112px;margin:17px 0 10px;background:#fff;border-radius:20px 20px 20px 4px;padding:8px 16px;font-size:18px;line-height:1.33;text-align:start;display:flex;align-items:center}
+.win #out{font-size:40px;line-height:1.2;font-weight:700;flex-direction:column;justify-content:center}
 #out b{font-size:20px;font-weight:700}
 .share{display:flex;background:#fff;border-radius:18px;box-shadow:0 5px 0 #4DAFB9}
-.share>*{flex:1 1 0;min-width:0;display:flex;flex-direction:column;align-items:center;gap:5px;padding:12px 2px 10px;background:none;color:#1E46A8;font-size:15px;font-weight:700;line-height:1.2;text-decoration:none;border-radius:18px}
+.share>*{flex:1 1 0;min-width:0;display:flex;flex-direction:column;align-items:center;gap:3px;padding:8px 2px 7px;background:none;color:#1E46A8;font-size:15px;font-weight:700;line-height:1.2;text-decoration:none;border-radius:18px}
 .share>*+*{border-inline-start:2px solid #DDF1F3;border-start-start-radius:0;border-end-start-radius:0}
 .share>:not(:last-child){border-start-end-radius:0;border-end-end-radius:0}
 .share>:active{background:#E9F7F8}
-.share svg{width:28px;height:28px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.share svg{width:25px;height:25px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 .share #wa{color:#0B6B3A}
 #wa svg{fill:#25D366;stroke:none}
 .share .off{opacity:.4;pointer-events:none}
@@ -43,6 +45,7 @@ button{border:0;font:inherit;font-weight:700;cursor:pointer}
 small{display:block;margin-top:18px;font-size:15px}
 small a{color:#1E2430}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+@media(max-height:600px){main{--rest:312px}main>p:first-of-type{display:none}}
 </style>
 <script type="importmap">{"imports":{"three":"./lib/three.module.min.js"}}</script>
 </head>
@@ -68,7 +71,7 @@ const PARTS = [[
 ['🛗','הייתי כבר במעלית, אבל'],['📅','חיכיתי לזה כל השבוע, אבל'],['😬','אין דרך יפה להגיד את זה, אבל'],['🎁','כבר קניתי מתנה, אבל'],
 ['🚿','בדיוק יצאתי מהמקלחת, אבל'],['🤫','זה נשאר בינינו, אבל'],['😇','הפעם זה באמת לא אני, אבל'],['🚗','כבר התנעתי את האוטו, אבל'],
 ['🧦','מצאתי גרב אחת מתוך שתיים, אבל'],['🧠','בראש שלי כבר הגעתי, אבל'],['🐪','יצאתי לדרך על גמל, אבל'],['🎶','כבר בחרתי שיר כניסה, אבל'],
-['🤞','בחיי דינקום, אבל'],['📝','יש לי אישור בכתב, אבל'],['🪂','כבר קפצתי מהמטוס, אבל'],['🦷','צחצחתי שיניים במיוחד, אבל'],
+['🤞','בחיאת דינקום, אבל'],['📝','יש לי אישור בכתב, אבל'],['🪂','כבר קפצתי מהמטוס, אבל'],['🦷','צחצחתי שיניים במיוחד, אבל'],
 ['🕺','התאמנתי על הריקוד מול המראה, אבל'],['🧳','ארזתי מזוודה לשעתיים, אבל'],['🥚','הכנתי ביצה קשה לדרך, אבל'],['👽','זה בלי קשר לחייזרים, אבל'],
 ['🍉','כבר בחרתי אבטיח לפי הצליל, אבל'],['🥸','הדבקתי שפם בשביל האירוע, אבל'],['💇','אפילו הסתרקתי, אבל'],['🐐','כבר השארתי את העז אצל ההורים, אבל'],
 ['🧻','כתבתי לכם ברכה על נייר טואלט, אבל'],['🚁','הזמנתי מסוק, אבל'],['🧊','כבר קניתי שקית קרח, אבל'],['🕵️','אסור לי לדבר על זה, אבל'],
@@ -84,7 +87,7 @@ const PARTS = [[
 ['🤖','השואב הרובוטי ברח מהבית'],['🦚','טווס הגיש נגדי תלונה'],['🛒','העגלה בסופר משכה שמאלה ולא הצלחתי לחזור'],['🧄','השום הכריז על עצמאות'],
 ['🐔','תרנגולת התיישבה על השלט של המזגן'],['🪴','העציץ ביקש חיבוק'],['🚀','בטעות שלחתי את עצמי לחלל'],['🐙','תמנון סידר לי את הארון'],
 ['🥄','כל הכפיות נעלמו בבת אחת'],['👻','רוח הרפאים של הדירה הזמינה חברים'],['🧅','חתכתי בצל והתחלתי לחשוב על החיים'],['🐌','חילזון עקף אותי בסיבוב'],
-['🛏️','המיטה לא הסכימה לשחרר'],['🧞','יצא לי ג\'יני מהבקבוק של הקטשופ'],['🦒','ג\'ירפה הציצה לי לחלון בקומה השלישית'],['🍞','הטוסטר דרש לדעת איפה הייתי אתמול'],
+['🛏️','המיטה לא הסכימה לשחרר'],['🧞','יצא לי ג\'יני מהבקבוק של הקטשופ'],['🦒','ג\'ירפה הציצה לי לחלון'],['🍞','הטוסטר דרש לדעת איפה הייתי אתמול'],
 ['🗳️','בטעות זכיתי בבחירות למועצה'],['🐝','דבורה נכנסה לי לאוזן וביקשה סוכר'],['🧺','הכביסה התקפלה לבד ונבהלתי'],['🧆','הפלאפל שלי התגלגל עד אילת'],
 ['🦭','כלב ים השתלט לי על האמבטיה'],['🚰','הצינורות התחילו לשיר מזרחית'],['👕','נתקעתי עם חולצה על הראש בתא המדידה'],['🐑','ספרתי כבשים ואחת לא חזרה'],
 ['🧂','השכן ביקש מלח ונשאר לגור אצלי'],['🦜','התוכי סיפר לכולם את הקוד של הכספת'],['📱','הטלפון שלי נפל לקוסקוס'],['🐧','פינגווין צלצל באינטרקום'],
