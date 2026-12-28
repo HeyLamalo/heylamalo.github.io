@@ -85,7 +85,13 @@ export function createMachine(canvas) {
   // lever
   const lever = add(S, new THREE.Group(), -2.62, -1.5, .1), LEN = 1.9;
   const axle = add(S, sh(new THREE.Mesh(new THREE.CylinderGeometry(.2, .2, .95, 32), mat('#9AA6B5', { metalness: .5, roughness: .3 }))), -2.2, -1.5, .1); axle.rotation.z = Math.PI / 2;
-  add(lever, sh(new THREE.Mesh(new THREE.CylinderGeometry(.1, .13, LEN, 24), mat('#C3CCD8', { metalness: .6, roughness: .25 }))), 0, LEN / 2, 0); add(lever, ell(.27, .27, .27, mat('#9AA6B5', { metalness: .5 }))); add(lever, ell(.34, .34, .34, mat(RED)), 0, LEN, 0);
+  add(lever, sh(new THREE.Mesh(new THREE.CylinderGeometry(.1, .13, LEN, 24), mat('#C3CCD8', { metalness: .6, roughness: .25 }))), 0, LEN / 2, 0); add(lever, ell(.27, .27, .27, mat('#9AA6B5', { metalness: .5 }))); 
+  // red knob with the pull number painted on it. It is not inside the lever, so the number always faces the viewer.
+  const BALL = .52, knob = add(S, new THREE.Group()), nc = document.createElement('canvas'); nc.width = nc.height = 256;
+  const nx = nc.getContext('2d'), ntex = new THREE.CanvasTexture(nc); nx.textAlign = 'center'; nx.textBaseline = 'middle'; ntex.colorSpace = THREE.SRGBColorSpace; ntex.anisotropy = 8;
+  knob.add(ell(BALL, BALL, BALL, mat(RED)), new THREE.Mesh(new THREE.SphereGeometry(BALL * 1.01, 32, 32, Math.PI * .15, Math.PI * .7, Math.PI * .15, Math.PI * .7), mat('#fff', { map: ntex, transparent: true })));
+  let shown, was = 0, now = 0;
+  const paint = n => { if (n === shown) return; shown = n; const s = String(n); nx.clearRect(0, 0, 256, 256); nx.font = `900 ${[190, 165, 120, 92][Math.min(s.length, 4) - 1]}px system-ui,Arial,sans-serif`; nx.fillStyle = '#fff'; nx.fillText(s, 128, 138); ntex.needsUpdate = true; };
   const UP = -.12, DOWN = 1.28;
 
   const cactus = makeCactus(), u = cactus.userData, HANG = .42, SIT = .56, perch = V([MX, .92, 0]), grip = V([0, 2.35, .5]).multiplyScalar(HANG), Z = V([0, 0, 1]); S.add(cactus);
@@ -98,6 +104,7 @@ export function createMachine(canvas) {
     const up = prog(t, back, .16), spring = t > back + .16 ? .3 * Math.sin((t - back - .16) * 24) * Math.exp(-(t - back - .16) * 7) : 0;
     const a = t < back ? UP + (DOWN - UP) * pull * pull + weight : DOWN + (UP - DOWN) * up + spring; lever.rotation.x = a;
     const ball = V([-2.62, -1.5 + LEN * Math.cos(a), .1 + LEN * Math.sin(a)]);
+    const pop = t > back + .16 ? .4 * Math.exp(-(t - back - .16) * 5) * Math.abs(Math.cos((t - back - .16) * 11)) : 0; paint(t < back ? was : now); knob.position.copy(ball); knob.lookAt(cam.position); knob.scale.setScalar(1 + pop);
     const hung = ball.clone().sub(grip.clone().applyAxisAngle(Z, swing));
     const go = prog(t, T.jump, T.grab - T.jump), ret = prog(t, back + .1, T.land - back - .1);
     const k = t < back + .1 ? go : 1 - ret, air = 4 * k * (1 - k);
@@ -116,14 +123,14 @@ export function createMachine(canvas) {
   function tick(now) { last = (now - start) / 1000; render(last); if (last < END()) requestAnimationFrame(tick); else running = false; }
   const size = () => { const w = canvas.clientWidth; R.setPixelRatio(Math.min(devicePixelRatio, 2)); R.setSize(w, w, false); if (!running) render(last); };
   // Lines up a result to spin to. The video calls this, then render(t).
-  function load(emojis, pick, isWin) {
-    win = isWin;
+  function load(emojis, pick, isWin, pulls) {
+    win = isWin; was = now; now = pulls;
     drums.forEach((d, i) => { d.from = face(d.at); for (const n of [2, 4]) d.draw(d.at + n, pick(i)); d.draw(d.at + 3, emojis[i]); d.at = (d.at + 3) % 6; d.to = face(d.at) + TAU * (4 + i * 2); while (d.to < d.from) d.to += TAU; });
   }
   drums.forEach((d, i) => { [-1, 0, 1].forEach(n => d.draw(n, (n + i) % 2 ? '🎰' : '🌵')); d.from = d.to = face(0); });
   last = 99; new ResizeObserver(size).observe(canvas); size();
   return {
     load, render,
-    play(emojis, pick, isWin, calm) { load(emojis, pick, isWin); if (calm) { render(last = 99); return; } start = performance.now(); if (!running) { running = true; requestAnimationFrame(tick); } },
+    play(emojis, pick, isWin, pulls, calm) { load(emojis, pick, isWin, pulls); if (calm) { render(last = 99); return; } start = performance.now(); if (!running) { running = true; requestAnimationFrame(tick); } },
   };
 }

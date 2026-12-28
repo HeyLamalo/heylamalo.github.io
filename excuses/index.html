@@ -21,18 +21,25 @@ canvas{cursor:pointer;position:relative;pointer-events:none}
 .still{position:absolute;top:0;left:0}
 .ready .still{display:none}
 .stage{position:relative;margin:-52px -16px -6px}
-button,.btn{display:block;width:100%;border:0;border-radius:14px;padding:14px;font:inherit;font-weight:700;text-decoration:none;cursor:pointer}
-button,.btn{transition:transform .08s,box-shadow .08s}
-#go{position:relative;background:linear-gradient(#E0453B,#C92F27 55%);color:#fff;font-size:24px;box-shadow:inset 0 2px 1px #fff6,0 7px 0 #8E1C16,0 12px 14px #0b4a5255}
+button{border:0;font:inherit;font-weight:700;cursor:pointer}
+#go{display:block;width:100%;border-radius:14px;padding:14px;transition:transform .08s,box-shadow .08s;position:relative;background:linear-gradient(#E0453B,#C92F27 55%);color:#fff;font-size:24px;box-shadow:inset 0 2px 1px #fff6,0 7px 0 #8E1C16,0 12px 14px #0b4a5255}
 #go:active,#go:disabled{transform:translateY(5px);box-shadow:inset 0 2px 1px #fff6,0 2px 0 #8E1C16,0 4px 6px #0b4a5255}
 #go:disabled{cursor:default}
-#out{min-height:170px;margin:28px 0 12px;background:#fff;border-radius:20px 20px 20px 4px;padding:18px;font-size:21px;text-align:start;display:flex;align-items:center}
-.win #out{font-size:44px;font-weight:700;justify-content:center}
-.wa{background:linear-gradient(#12854A,#0B6B3A 55%);color:#fff;box-shadow:inset 0 2px 1px #fff5,0 5px 0 #06411F}
-.wa.off{background:#4F9C92;box-shadow:0 5px 0 #3C7F78;pointer-events:none}
-.friend{margin-top:14px;color:#1E46A8;background:#fff;box-shadow:0 5px 0 #4DAFB9}
-.btn:active{transform:translateY(4px);box-shadow:none}
+#odds{margin:18px 0 0;font-size:16px}
+#out{min-height:150px;margin:22px 0 12px;background:#fff;border-radius:20px 20px 20px 4px;padding:18px;font-size:21px;text-align:start;display:flex;align-items:center}
+.win #out{font-size:44px;font-weight:700;flex-direction:column;justify-content:center}
+#out b{font-size:20px;font-weight:700}
+.share{display:flex;background:#fff;border-radius:18px;box-shadow:0 5px 0 #4DAFB9}
+.share>*{flex:1 1 0;min-width:0;display:flex;flex-direction:column;align-items:center;gap:5px;padding:12px 2px 10px;background:none;color:#1E46A8;font-size:15px;font-weight:700;line-height:1.2;text-decoration:none;border-radius:18px}
+.share>*+*{border-inline-start:2px solid #DDF1F3;border-start-start-radius:0;border-end-start-radius:0}
+.share>:not(:last-child){border-start-end-radius:0;border-end-end-radius:0}
+.share>:active{background:#E9F7F8}
+.share svg{width:28px;height:28px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.share #wa{color:#0B6B3A}
+#wa svg{fill:#25D366;stroke:none}
+.share .off{opacity:.4;pointer-events:none}
 :focus-visible{outline:3px solid #1E2430;outline-offset:3px}
+.share :focus-visible{outline-offset:-3px}
 small{display:block;margin-top:18px;font-size:15px}
 small a{color:#1E2430}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
@@ -46,8 +53,12 @@ small a{color:#1E2430}
 <div class="stage"><img class="still" src="machine.webp" alt="מכונת מזל כחולה וקקטוס עם כובע טמבל מציץ מלמעלה"><canvas id="toy" width="1" height="1" aria-hidden="true"></canvas></div>
 <button id="go">תנו לי תירוץ</button>
 <div id="out" aria-live="polite">התירוץ שלכם יופיע כאן.</div>
-<a class="btn wa off" id="wa" target="_blank" rel="noopener">לשלוח את התירוץ בוואטסאפ</a>
-<a class="btn friend" target="_blank" rel="noopener" href="https://wa.me/?text=%D7%9E%D7%A6%D7%90%D7%AA%D7%99%20%D7%9E%D7%9B%D7%95%D7%A0%D7%AA%20%D7%AA%D7%99%D7%A8%D7%95%D7%A6%D7%99%D7%9D%20%F0%9F%8E%B0%20https%3A%2F%2Fheylamalo.github.io%2Fexcuses%2F">לשלוח את המכונה לחברים</a>
+<div class="share" role="group" aria-label="שיתוף">
+<a class="off" id="wa" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></svg>וואטסאפ</a>
+<button class="off" id="copy" disabled><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="9" width="12" height="12" rx="2.5"/><path d="M5 15H4.5A1.5 1.5 0 0 1 3 13.5V4.5A1.5 1.5 0 0 1 4.5 3H13.5A1.5 1.5 0 0 1 15 4.5V5"/></svg><span>העתקה</span></button>
+<button id="friend"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 15V3M7.5 7.5 12 3l4.5 4.5M5 12v7a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-7"/></svg><span>שיתוף המכונה</span></button>
+</div>
+<p id="odds"></p>
 <small>עוד דברים מוזרים: <a href="https://www.instagram.com/heylamalo/" dir="ltr">@heylamalo</a></small>
 </main>
 <script>
@@ -80,7 +91,7 @@ const PARTS = [[
 ['🎈','עפתי עם בלון מיום הולדת'],['🥒','הצנצנת של המלפפונים לא נפתחה מאז שלשום'],['🧚','פיית השיניים הגיעה עם חשבונית'],['🪄','קוסם ניסר אותי ויצא להפסקה']
 ],[
 ['🗿','ועכשיו אי אפשר לזוז.'],['💬','ועכשיו אני בקבוצת וואטסאפ של 200 איש.'],['🍷','ועד שזה ייגמר כבר יהיה פסח.'],['🩺','והרופא רשם לי 3 ימי ג׳.'],
-['😭','ועכשיו כולם פה בוכים.'],['💸','ואיכשהו החשבון עליי.'],['🛋️','והרופא המליץ על ספה ונטפליקס.'],['🚨','ועכשיו מחכים למשטרה, לרבנות ולאינסטלטור.'],
+['😭','ועכשיו כולם פה בוכים.'],['💸','ואיכשהו החשבון עליי.'],['🛋️','והרופא המליץ לשבת על הספה ולראות נטפליקס.'],['🚨','ועכשיו מחכים למשטרה, לרבנות ולאינסטלטור.'],
 ['🍎','אז נדבר אחרי החגים.'],['📋','והטופס הנכון נמצא רק בסניף נתניה.'],['✋','ואמרו לי לא לגעת בכלום עד יום ראשון.'],['🎤','ועכשיו מחכים שאני אגיד כמה מילים.'],
 ['🐐','ועכשיו יש לי עז.'],['🧖','ועכשיו כולם מדברים איתי בפינית.'],['💊','והרוקחת אמרה שזה דווקא נורמלי.'],['🧶','ואמא אמרה שבלי סוודר לא יוצאים.'],
 ['🔋','ונשארו לי שני אחוז סוללה, גם בטלפון וגם בנפש.'],['🏦','והפקיד יצא להפסקת צהריים.'],['☎️','ואני עדיין במקום 84 בתור.'],['🛌','אז לקחתי את זה כסימן ונשארתי בפיג׳מה.'],
@@ -95,10 +106,11 @@ const PARTS = [[
 const JACKPOT = [['🌵','לא'],['🌵','בא'],['🌵','לי.']];
 const $ = id => document.getElementById(id), pick = a => a[Math.random() * a.length | 0];
 const STOPS = [1250, 1750, 2300], LAND = 2900; // same moments as T in machine.js
-let audio, machine, pulled = false;
+const ODDS = 100; // shown on the page, so what people read is always the real chance
+let audio, machine, pulls = 0;
 // Raise v whenever machine.js changes, or returning visitors keep the old copy.
 // Without 3D (old phone, blocked download) the button still gives excuses.
-import('./machine.js?v=2').then(m => { window.machine = machine = m.createMachine($('toy')); document.body.classList.add('ready'); }).catch(console.warn);
+import('./machine.js?v=3').then(m => { window.machine = machine = m.createMachine($('toy')); document.body.classList.add('ready'); }).catch(console.warn);
 function beep(freq, len = .09) {
   const o = audio.createOscillator(), g = audio.createGain(), t = audio.currentTime;
   o.type = 'triangle'; o.frequency.value = freq;
@@ -109,22 +121,56 @@ function spin() {
   if ($('go').disabled) return;
   try { audio ??= new AudioContext(); audio.resume(); } catch {} // the machine still works without sound
   // Add #jackpot to the address to force the jackpot when filming.
-  const win = location.hash === '#jackpot' || (pulled && Math.random() < 1 / 15); // never on the first pull
+  const win = location.hash === '#jackpot' || Math.random() < 1 / ODDS;
   const result = win ? JACKPOT : PARTS.map(pick);
   const calm = matchMedia('(prefers-reduced-motion:reduce)').matches;
   $('go').disabled = true; document.body.classList.remove('win');
-  pulled = true; $('wa').classList.add('off'); $('wa').removeAttribute('href'); $('out').textContent = '...';
-  machine?.play(result.map(r => r[0]), i => pick(PARTS[i])[0], win, calm);
+  brag(0); pulls++; ready(''); $('out').textContent = '...';
+  machine?.play(result.map(r => r[0]), i => pick(PARTS[i])[0], win, pulls, calm);
   if (calm) { $('go').disabled = false; return done(result, win); }
   if (audio) { beep(620, .2); setTimeout(beep, 480, 150, .3); }
   STOPS.forEach((ms, i) => setTimeout(() => { if (audio) beep(330 + i * 110); if (i === 2) done(result, win); }, ms));
   setTimeout(() => { $('go').disabled = false; }, LAND);
 }
+$('odds').textContent = `הסיכוי ל"לא בא לי": 1 ל-${ODDS}`;
+// The first two buttons send the excuse, so they wait for one.
+let excuse = '', invite;
+function ready(text) {
+  excuse = text; $('copy').disabled = !text;
+  ['wa', 'copy'].forEach(id => $(id).classList.toggle('off', !text));
+  if (text) $('wa').href = 'https://wa.me/?text=' + encodeURIComponent(text); else $('wa').removeAttribute('href');
+}
+async function copy(text, button) {
+  let ok = true;
+  try { await navigator.clipboard.writeText(text); } catch { // some in-app browsers block the clipboard, the old way still works there
+    const t = document.body.appendChild(Object.assign(document.createElement('textarea'), { value: text, style: 'position:fixed;top:0;opacity:0' }));
+    t.select(); ok = document.execCommand('copy'); t.remove();
+  }
+  const label = button.querySelector('span'); label.dataset.is ??= label.textContent;
+  label.textContent = ok ? 'הועתק!' : 'לא הצליח'; clearTimeout(button.timer);
+  button.timer = setTimeout(() => { label.textContent = label.dataset.is; delete label.dataset.is; }, 1500);
+}
+$('copy').onclick = () => copy(excuse, $('copy'));
+$('friend').onclick = () => {
+  const url = 'https://heylamalo.github.io/excuses/';
+  if (navigator.share) navigator.share({ text: invite, url }).catch(e => { if (e.name !== 'AbortError') copy(`${invite} ${url}`, $('friend')); });
+  else copy(`${invite} ${url}`, $('friend'));
+};
+// After a jackpot the "share the machine" button brags about it; brag(0) puts it back.
+function brag(n) {
+  const took = n === 1 ? 'במשיכה הראשונה' : `אחרי ${n} משיכות`, label = $('friend').querySelector('span');
+  clearTimeout($('friend').timer); delete label.dataset.is;
+  label.textContent = n ? 'להשוויץ!' : 'שיתוף המכונה';
+  invite = n ? `קיבלתי "לא בא לי" ${took}. בהצלחה. 🌵🌵🌵` : 'מצאתי מכונת תירוצים 🎰';
+  if (n) $('out').append(Object.assign(document.createElement('b'), { textContent: took }));
+}
+brag(0);
 function done(result, win) {
   const [a, b, c] = result.map(r => r[1]), text = win ? `${a} ${b} ${c}` : `${a} ${b}, ${c}`;
   $('out').textContent = text; $('go').textContent = 'לא טוב, עוד אחד';
-  $('wa').href = 'https://wa.me/?text=' + encodeURIComponent(text); $('wa').classList.remove('off');
-  if (win) { document.body.classList.add('win'); if (audio) [523, 659, 784, 1047].forEach((f, i) => setTimeout(beep, i * 120, f, .3)); }
+  // What people send carries the emojis from the reels.
+  ready(win ? `${text} 🌵🌵🌵` : `${a} ${result[0][0]} ${b}, ${result[1][0]} ${c} ${result[2][0]}`);
+  if (win) { brag(pulls); pulls = 0; document.body.classList.add('win'); if (audio) [523, 659, 784, 1047].forEach((f, i) => setTimeout(beep, i * 120, f, .3)); }
 }
 $('go').onclick = $('toy').onclick = spin;
 console.assert(PARTS.every(p => p.length === 48), 'the video says more than 100,000 excuses: 48 x 48 x 48 = 110,592');
