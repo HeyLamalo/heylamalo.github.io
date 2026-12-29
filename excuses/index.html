@@ -150,7 +150,7 @@ const ODDS = 100; // shown on the page, so what people read is always the real c
 let audio, machine, pulls = 0;
 // Raise v whenever machine.js changes, or returning visitors keep the old copy.
 // Without 3D (old phone, blocked download) the button still gives excuses.
-import('./machine.js?v=3').then(m => { window.machine = machine = m.createMachine($('toy')); document.body.classList.add('ready'); }).catch(console.warn);
+import('./machine.js?v=4').then(m => { window.machine = machine = m.createMachine($('toy'), PARTS.flat().map(p => p[0])); document.body.classList.add('ready'); }).catch(console.warn);
 function beep(freq, len = .09) {
   const o = audio.createOscillator(), g = audio.createGain(), t = audio.currentTime;
   o.type = 'triangle'; o.frequency.value = freq;

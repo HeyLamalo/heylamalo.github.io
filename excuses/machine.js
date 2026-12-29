@@ -46,7 +46,7 @@ function makeCactus() {
 // Seconds from the pull. index.html uses the same numbers for its text and sounds.
 export const T = { jump: .06, grab: .44, pull: .5, stops: [1.25, 1.75, 2.3], land: 2.9 };
 
-export function createMachine(canvas) {
+export function createMachine(canvas, all = []) {
   const R = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: true }); R.shadowMap.enabled = true; R.shadowMap.type = THREE.PCFSoftShadowMap; R.toneMapping = THREE.NeutralToneMapping;
   const S = new THREE.Scene(); S.environment = new THREE.PMREMGenerator(R).fromScene(new RoomEnvironment(), .04).texture; S.environmentIntensity = .42;
   S.add(new THREE.HemisphereLight('#f3fdff', '#7FD6DC', .65));
@@ -68,6 +68,19 @@ export function createMachine(canvas) {
 
   // drums: six faces each. Only the hidden faces are redrawn, so a new result rolls in from behind.
   const CELL = 256;
+  // Phones misplace some emojis (iPhone pushes the scales sideways), so each one is drawn aside once and centred by its real pixels.
+  const FONT = '165px "Apple Color Emoji","Segoe UI Emoji","Noto Color Emoji",sans-serif', shifts = new Map();
+  const pad = document.createElement('canvas'); pad.width = CELL * 2; pad.height = CELL; const px = pad.getContext('2d', { willReadFrequently: true });
+  px.textAlign = 'center'; px.textBaseline = 'middle'; px.font = FONT;
+  function shift(emoji) {
+    if (shifts.has(emoji)) return shifts.get(emoji);
+    const N = pad.width; px.clearRect(0, 0, N, CELL); px.fillText(emoji, CELL, CELL / 2);
+    const a = new Uint32Array(px.getImageData(0, 0, N, CELL).data.buffer); let l = N, r = -1, t = CELL, b = -1;
+    for (let k = 0; k < a.length; k++) if (a[k] >>> 24 > 40) { const c = k % N, w = k / N | 0; if (c < l) l = c; if (c > r) r = c; if (w < t) t = w; if (w > b) b = w; }
+    const s = r < 0 ? [0, 10] : [CELL - (l + r + 1) / 2, CELL / 2 - (t + b + 1) / 2]; shifts.set(emoji, s); return s;
+  }
+  // Measures a few at a time while nobody is spinning, so a pull never waits for it.
+  (function warm(i) { if (i < all.length) setTimeout(() => { if (!running) shift(all[i]); warm(running ? i : i + 1); }, 20); })(0);
   const drums = [0, 1, 2].map(i => {
     const c = document.createElement('canvas'); c.width = CELL * 6; c.height = CELL; const x = c.getContext('2d'); x.textAlign = 'center'; x.textBaseline = 'middle';
     const tex = new THREE.CanvasTexture(c); tex.colorSpace = THREE.SRGBColorSpace; tex.anisotropy = 8;
@@ -76,7 +89,7 @@ export function createMachine(canvas) {
     add(S, d, MX + (1 - i) * 1.48, FY, -.15); // right to left, like the sentence
     const draw = (cell, emoji) => {
       cell = (cell % 6 + 6) % 6; x.fillStyle = CREAM; x.fillRect(cell * CELL, 0, CELL, CELL); x.fillStyle = '#E3D5B0'; x.fillRect(cell * CELL, 0, 5, CELL);
-      x.save(); x.translate((cell + .5) * CELL, CELL / 2); x.rotate(Math.PI / 2); x.font = '165px "Apple Color Emoji","Segoe UI Emoji","Noto Color Emoji",sans-serif'; x.fillStyle = INK; x.fillText(emoji, 0, 10); x.restore(); tex.needsUpdate = true;
+      x.save(); x.translate((cell + .5) * CELL, CELL / 2); x.rotate(Math.PI / 2); x.font = FONT; x.fillStyle = INK; x.fillText(emoji, ...shift(emoji)); x.restore(); tex.needsUpdate = true;
     };
     return { d, draw, at: 0, from: 0, to: 0 };
   });
