@@ -120,16 +120,17 @@ nav svg{width:23px;fill:#fff}
 </main>
 <script>
 const URL_ = 'https://heylamalo.github.io/voice/';
+// say: how the objection message describes it.
 // allow: the longest fair message, in seconds. call: from here on he explodes and says `top`. phone: the joke is that it should have been a call.
 const TOPICS = [
-  { e: '🥛', n: 'לקנות חלב', top: 'זה ארוך יותר מהתור בסופר', allow: 5, call: 60, own: ['חלב. שלוש אותיות. ספרתי.', 'עד שהגענו לסוף, החלב החמיץ.', 'הפרה הייתה מסבירה את זה יותר מהר.'] },
-  { e: '🚗', n: 'אני בדרך', top: 'בזמן הזה כבר אפשר להגיע', allow: 4, call: 60, own: ['גם הפקקים היו קצרים יותר.', 'זה לא "אני בדרך". זה יומן מסע.', '"אני בדרך". הנה, שתי מילים. אפילו לא הזעתי.'] },
-  { e: '😴', n: 'חלמתי חלום', top: 'זה ארוך יותר מהלילה', allow: 15, call: 120, own: ['אם אני לא בחלום, אפשר לדלג.', 'ובאיזה שלב מתעוררים?', 'באמצע נרדמתי. חלמתי שזה נגמר.'] },
-  { e: '🌙', n: 'מה עושים הערב?', top: 'הערב כבר נגמר', allow: 8, call: 90, own: ['שאלה של שלוש מילים. ספרתי.', 'עד שהקשבתי, כולם כבר חזרו הביתה.', 'התשובה היא ספה. אפשר היה לכתוב.'] },
-  { e: '🎂', n: 'מזל טוב', top: 'זו כבר הופעה', allow: 20, call: 120, own: ['עד 120, אבל לא שניות.', 'הנרות כבר נמסו על העוגה.', 'עד סוף הברכה הגיע יום ההולדת הבא.'] },
-  { e: '🍲', n: 'מתכון', top: 'זה כבר ספר בישול', allow: 45, call: 240, own: ['ומי ירשום את כל זה עם ידיים בבצק?', 'חסר פה מרכיב אחד: קמצוץ של קיצור.', 'זה כבר נשרף לי בתנור.'] },
-  { e: '😤', n: 'ריב עם הבוס', top: 'על זה מדברים בטלפון', phone: true, allow: 60, call: 300, own: ['הבנתי, הבוס אשם. אפשר בכתב?', 'גם הבוס כבר הלך הביתה.', 'על שעות נוספות של הקשבה מגיע תשלום.'] },
-  { e: '🤷', n: 'סתם ככה', top: 'פשוט להתקשר', phone: true, allow: 10, call: 90, own: ['הקשבתי עד הסוף כדי לגלות שאין נושא.', 'חיפשתי את הנושא. הוא לא ענה.', 'אם אין מה להגיד, יש אימוג׳י.'] },
+  { e: '🥛', n: 'לקנות חלב', say: 'כדי לבקש חלב', top: 'זה ארוך יותר מהתור בסופר', allow: 5, call: 60, own: ['חלב. שלוש אותיות. ספרתי.', 'עד שהגענו לסוף, החלב החמיץ.', 'הפרה הייתה מסבירה את זה יותר מהר.'] },
+  { e: '🚗', n: 'אני בדרך', say: 'כדי להגיד שאני בדרך', top: 'בזמן הזה כבר אפשר להגיע', allow: 4, call: 60, own: ['גם הפקקים היו קצרים יותר.', 'זה לא "אני בדרך". זה יומן מסע.', '"אני בדרך". הנה, שתי מילים. אפילו לא הזעתי.'] },
+  { e: '😴', n: 'חלמתי חלום', say: 'על החלום שחלמתי', top: 'זה ארוך יותר מהלילה', allow: 15, call: 120, own: ['אם אני לא בחלום, אפשר לדלג.', 'ובאיזה שלב מתעוררים?', 'באמצע נרדמתי. חלמתי שזה נגמר.'] },
+  { e: '🌙', n: 'מה עושים הערב?', say: 'כדי לשאול מה עושים הערב', top: 'הערב כבר נגמר', allow: 8, call: 90, own: ['שאלה של שלוש מילים. ספרתי.', 'עד שהקשבתי, כולם כבר חזרו הביתה.', 'התשובה היא ספה. אפשר היה לכתוב.'] },
+  { e: '🎂', n: 'מזל טוב', say: 'עם ברכת מזל טוב', top: 'זו כבר הופעה', allow: 20, call: 120, own: ['עד 120, אבל לא שניות.', 'הנרות כבר נמסו על העוגה.', 'עד סוף הברכה הגיע יום ההולדת הבא.'] },
+  { e: '🍲', n: 'מתכון', say: 'עם מתכון', top: 'זה כבר ספר בישול', allow: 45, call: 240, own: ['ומי ירשום את כל זה עם ידיים בבצק?', 'חסר פה מרכיב אחד: קמצוץ של קיצור.', 'זה כבר נשרף לי בתנור.'] },
+  { e: '😤', n: 'ריב עם הבוס', say: 'על הריב עם הבוס', top: 'על זה מדברים בטלפון', phone: true, allow: 60, call: 300, own: ['הבנתי, הבוס אשם. אפשר בכתב?', 'גם הבוס כבר הלך הביתה.', 'על שעות נוספות של הקשבה מגיע תשלום.'] },
+  { e: '🤷', n: 'סתם ככה', say: 'סתם ככה, בלי סיבה,', top: 'פשוט להתקשר', phone: true, allow: 10, call: 90, own: ['הקשבתי עד הסוף כדי לגלות שאין נושא.', 'חיפשתי את הנושא. הוא לא ענה.', 'אם אין מה להגיד, יש אימוג׳י.'] },
   { e: '🤫', n: 'רכילות', allow: Infinity, call: Infinity },
 ];
 const LINES = {
@@ -170,16 +171,18 @@ $('bars').innerHTML = Array.from({ length: 34 }, (_, i) => { const h = 6 + 26 * 
 $('len').max = STOPS.length - 1; $('len').value = STOPS.indexOf(5);
 [1, 2, 3, 4, 5, 6, 7, 8].forEach(i => { new Image().src = `faces/${i}.webp`; });
 
-const SOUNDS = ['0', '1', '2', '3', '4', '5', '6', '7', '8', 'tick'].map(n => new Audio(`sounds/${n}.mp3`));
+const SOUNDS = ['0', '1', '2', '3', '4', '5', '6', '7', '8', 'tick'].map(n => new Audio(`sounds/${n}.mp3?v=2`));
 const TICK = 9;
 // Only after a tap or drag. The page works the same if the browser refuses to play.
 const play = i => { SOUNDS.slice(0, TICK).forEach(a => a.pause()); SOUNDS[i].currentTime = 0; SOUNDS[i].play().catch(() => {}); };
 const seconds = () => STOPS[$('len').value];
+function show(face) { const c = $('cactus'); if (c.dataset.face !== String(face)) { c.dataset.face = face; c.src = `faces/${face}.webp`; c.alt = ALT[face]; } }
+// He keeps a calm face until the button is pressed, so the verdict is a surprise.
 function changed() {
-  const s = seconds(), { face } = judge(topic, s), c = $('cactus'), k = $('len').value / $('len').max * 34;
+  const s = seconds(), k = $('len').value / $('len').max * 34;
   $('time').textContent = clock(s); $('len').setAttribute('aria-valuetext', spoken(s));
   [...$('bars').children].forEach((b, i) => b.setAttribute('fill', i < k ? '#128C7E' : '#9CC9A5'));
-  if (c.dataset.face !== String(face)) { c.dataset.face = face; c.src = `faces/${face}.webp`; c.alt = ALT[face]; }
+  show(0);
   if (verdict || !$('out').textContent) { $('out').className = ''; $('out').textContent = 'קיבלתם הודעה קולית? בוחרים על מה היא הייתה, גוררים לאורך שלה, ואני אשפוט.'; }
   $('go').textContent = 'מה פסק הדין?'; ready('');
 }
@@ -188,15 +191,19 @@ function ready(text) {
   ['wa', 'copy'].forEach(id => $(id).classList.toggle('off', !text));
   if (text) $('wa').href = 'https://wa.me/?text=' + encodeURIComponent(text); else $('wa').removeAttribute('href');
 }
+// The red button has three jobs: ask for the verdict, object to it (a WhatsApp message for a friend), or start over when there is nothing to object to.
+const objection = () => `❗🚨 *התנגדות!* 🚨❗\nהקקטוס קבע שהודעה של ${spoken(seconds())} ${topic.say} זה מוגזם.\nהוא טועה, נכון?? 🌵\n${URL_}`;
 $('go').onclick = () => {
+  if (verdict && $('out').className === 'fine') return changed();
+  if (verdict) { const url = 'https://wa.me/?text=' + encodeURIComponent(objection()); if (!window.open(url, '_blank')) location.href = url; return; } // some in-app browsers block new windows
   const s = seconds(), { v, face, lines, head = HEAD[v] } = judge(topic, s), fresh = lines.filter(l => !recent.includes(l));
   const pool = fresh.length ? fresh : lines.filter(l => l !== recent.at(-1)), line = pool[Math.random() * pool.length | 0];
   recent = [...recent.filter(l => l !== line), line]; if (!fresh.length) recent = [line];
-  play(face);
+  show(face); play(face);
   const limit = topic.allow === Infinity ? 'מותר: בלי הגבלה' : `מותר: עד ${spoken(topic.allow)}`;
   const el = (tag, t) => Object.assign(document.createElement(tag), { textContent: t });
   $('out').className = v; $('out').replaceChildren(el('b', head), el('span', line), el('small', limit));
-  $('go').textContent = 'לא מסכימים? ערעור!';
+  $('go').textContent = v === 'fine' ? 'עוד הודעה לשיפוט' : '🚨 יש לי התנגדות!';
   ready(`${EMOJI[face]} *${head}*\nההודעה הקולית שלך (${topic.n} ${topic.e}, ${clock(s)}) הגיעה לקקטוס.\n"${line}"\n🌵 ${URL_}`);
 };
 $('len').oninput = () => { changed(); play(TICK); };
