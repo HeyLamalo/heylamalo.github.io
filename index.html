@@ -33,22 +33,25 @@ nav svg{width:25px;fill:#fff}
 .youtube{--c:#F00;--d:#A00000}
 .facebook{--c:#0866FF;--d:#0545AE}
 .threads,.x{--c:#000;--d:#4A4A52}
-/* one block per idea: closed it shows the toy and one line, open it shows everything */
-details{--edge:#C98800;position:relative;margin-top:34px;border-radius:26px;background:var(--face);box-shadow:inset 0 2px 1px #ffffff80,0 8px 0 var(--edge),0 18px 22px #0b4a5238}
+/* one block per idea: a plain link when there is nothing to explain, a <details> when there are steps */
+details,.card{--edge:#C98800;position:relative;margin-top:34px;border-radius:26px;background:var(--face);box-shadow:inset 0 2px 1px #ffffff80,0 8px 0 var(--edge),0 18px 22px #0b4a5238}
 .excuses{--face:linear-gradient(#FFD04A,#FFBE1F)}
 .deni{--face:linear-gradient(#3B6BF2,#1F4FDC);--edge:#143A9E}
 .deni summary{color:#fff}
-summary{display:flex;align-items:center;gap:14px;min-height:118px;padding:14px 140px 14px 16px;border-radius:26px;cursor:pointer;list-style:none;-webkit-tap-highlight-color:transparent}
+.card{display:block;color:inherit;text-decoration:none}
+summary,.row{display:flex;align-items:center;gap:14px;min-height:118px;padding:14px 140px 14px 16px;border-radius:26px;cursor:pointer;list-style:none;-webkit-tap-highlight-color:transparent}
 summary::-webkit-details-marker{display:none}
-summary>img{position:absolute;right:8px;top:-20px;width:128px;height:128px;filter:drop-shadow(0 7px 6px #0003);transition:transform .25s cubic-bezier(.3,1.6,.5,1)}
-summary:hover>img,[open]>summary>img{transform:rotate(-5deg) scale(1.07)}
-summary div{flex:1}
+summary>img,.row>img{position:absolute;right:8px;top:-20px;width:128px;height:128px;filter:drop-shadow(0 7px 6px #0003);transition:transform .25s cubic-bezier(.3,1.6,.5,1)}
+summary:hover>img,.row:hover>img,[open]>summary>img{transform:rotate(-5deg) scale(1.07)}
+summary div,.row div{flex:1}
 h2{margin:0;font-size:26px;font-weight:900;line-height:1.15}
-summary p{margin:5px 0 0;font-size:17px;line-height:1.35}
+summary p,.row p{margin:5px 0 0;font-size:17px;line-height:1.35}
 .sign{flex:none;position:relative;width:36px;height:36px;border-radius:50%;background:#fff}
 .sign::before,.sign::after{content:"";position:absolute;inset:16px 10px;border-radius:2px;background:var(--ink);transition:transform .25s}
 .sign::after{transform:rotate(90deg)}
 [open] .sign::after{transform:none}
+.card .sign::before{inset:12px 14px 12px 10px;border:solid var(--ink);border-width:0 0 4px 4px;border-radius:0;background:none;transform:rotate(45deg)}
+.card .sign::after{content:none}
 details::details-content{height:0;overflow:clip;transition:height .3s ease,content-visibility .3s allow-discrete}
 details[open]::details-content{height:auto}
 .in{margin:0 10px 10px;padding:18px;border-radius:18px;background:#fff}
@@ -65,7 +68,7 @@ li::before{content:counter(n);position:absolute;inset-inline-start:0;top:-1px;wi
 @media(max-width:760px){.phone{display:block}}
 small{display:block;font-size:15px;line-height:1.45}
 :focus-visible{outline:3px solid var(--ink);outline-offset:4px}
-@media(max-width:380px){nav{gap:7px}nav a{width:44px;height:44px}summary{padding-right:112px;gap:8px}summary>img{width:104px;height:104px;top:-12px}h2{font-size:23px}}
+@media(max-width:380px){nav{gap:7px}nav a{width:44px;height:44px}summary,.row{padding-right:112px;gap:8px}summary>img,.row>img{width:104px;height:104px;top:-12px}h2{font-size:23px}}
 @media(prefers-reduced-motion:reduce){*,::details-content{transition:none!important}}
 </style>
 </head>
@@ -83,14 +86,10 @@ small{display:block;font-size:15px;line-height:1.45}
 <a class="x" href="https://x.com/heylamalo" aria-label="X" title="X"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18.901 1.153h3.68l-8.04 9.19L24 22.846h-7.406l-5.8-7.584-6.638 7.584H.474l8.6-9.83L0 1.154h7.594l5.243 6.932ZM17.61 20.644h2.039L6.486 3.24H4.298Z"/></svg></a>
 </nav>
 
-<!-- One <details> per idea, newest first. Toy pictures come from brand/site-art.html -->
-<details class="excuses">
-<summary><img src="excuses.webp" width="560" height="560" alt=""><div><h2>מכונת התירוצים</h2><p>אין לכם כוח ללכת?</p></div><span class="sign"></span></summary>
-<div class="in">
-<p>מושכים בידית ומקבלים תירוץ. עובד גם בטלפון, בלי להתקין כלום.</p>
-<a class="btn" href="excuses/">תנו לי תירוץ</a>
-</div>
-</details>
+<!-- One block per idea, newest first. Toy pictures come from brand/site-art.html -->
+<a class="card excuses" href="excuses/">
+<div class="row"><img src="excuses.webp" width="560" height="560" alt=""><div><h2>מכונת התירוצים</h2><p>אין לכם כוח ללכת?</p></div><span class="sign"></span></div>
+</a>
 
 <details class="deni">
 <summary><img src="deni.webp" width="560" height="560" alt=""><div><h2>אולסטאר דני</h2><p>קלוד מכין לכם את ההצבעה, כל יום</p></div><span class="sign"></span></summary>
