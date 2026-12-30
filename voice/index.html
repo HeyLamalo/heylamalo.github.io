@@ -1,0 +1,228 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>שופט ההודעות הקוליות 🌵 HeyLamalo</title>
+<meta name="description" content="קיבלתם הודעה קולית? הקקטוס יחליט אם זה היה שווה הקלטה.">
+<meta property="og:title" content="שופט ההודעות הקוליות 🌵">
+<meta property="og:description" content="קיבלתם הודעה קולית? הקקטוס יחליט אם זה היה שווה הקלטה.">
+<meta property="og:url" content="https://heylamalo.github.io/voice/">
+<meta property="og:image" content="https://heylamalo.github.io/voice/share.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<link rel="manifest" href="app.webmanifest">
+<link rel="apple-touch-icon" href="app-180.png">
+<meta name="apple-mobile-web-app-title" content="שופט הודעות">
+<meta name="theme-color" content="#7FD6DC">
+<link rel="icon" href="../cactus.png">
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#7FD6DC url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='320' height='320' fill='%2360C3CC'%3E%3Cdefs%3E%3Cpath id='s' d='M-2.4 0Q0 2.6 2.4 0L.4-18Q0-19-.4-18z'/%3E%3C/defs%3E%3Cg transform='translate(25 33) rotate(202)'%3E%3Cuse href='%23s' transform='rotate(-24)'/%3E%3Cuse href='%23s' transform='translate(2 0) rotate(24)'/%3E%3C/g%3E%3Cg transform='translate(67 139) rotate(10)'%3E%3Cuse href='%23s' transform='rotate(-24)'/%3E%3Cuse href='%23s' transform='translate(2 0) rotate(24)'/%3E%3C/g%3E%3Cg transform='translate(33 288) rotate(30)'%3E%3Cuse href='%23s' transform='rotate(-24)'/%3E%3Cuse href='%23s' transform='translate(2 0) rotate(24)'/%3E%3C/g%3E%3Cg transform='translate(131 55) rotate(141)'%3E%3Cuse href='%23s' transform='rotate(-24)'/%3E%3Cuse href='%23s' transform='translate(2 0) rotate(24)'/%3E%3C/g%3E%3Cg transform='translate(190 177) rotate(134)'%3E%3Cuse href='%23s' transform='rotate(-24)'/%3E%3Cuse href='%23s' transform='translate(2 0) rotate(24)'/%3E%3C/g%3E%3Cg transform='translate(130 289) rotate(328)'%3E%3Cuse href='%23s' transform='rotate(-24)'/%3E%3Cuse href='%23s' transform='translate(2 0) rotate(24)'/%3E%3C/g%3E%3Cg transform='translate(268 69) rotate(99)'%3E%3Cuse href='%23s' transform='rotate(-24)'/%3E%3Cuse href='%23s' transform='translate(2 0) rotate(24)'/%3E%3C/g%3E%3Cg transform='translate(264 149) rotate(190)'%3E%3Cuse href='%23s' transform='rotate(-24)'/%3E%3Cuse href='%23s' transform='translate(2 0) rotate(24)'/%3E%3C/g%3E%3Cg transform='translate(230 272) rotate(343)'%3E%3Cuse href='%23s' transform='rotate(-24)'/%3E%3Cuse href='%23s' transform='translate(2 0) rotate(24)'/%3E%3C/g%3E%3C/svg%3E") 50% 0/320px;color:#1E2430;font:18px/1.5 system-ui,"Segoe UI",Arial,sans-serif}
+main{max-width:460px;margin:auto;padding:10px 16px 24px;text-align:center}
+h1{margin:0 0 8px;font-size:clamp(25px,8vw,30px);line-height:1.2}
+button{border:0;font:inherit;font-weight:700;cursor:pointer}
+/* The verdict is a speech bubble above his head */
+#out{position:relative;min-height:112px;background:#fff;border-radius:20px;padding:9px 14px;display:flex;flex-direction:column;justify-content:center;font-size:18px;line-height:1.3;text-wrap:balance}
+#out:after{content:"";position:absolute;bottom:-13px;left:50%;border:solid transparent;border-width:14px 12px 0 0;border-top-color:#fff}
+#out b{font-size:22px;line-height:1.2}
+#out small{font-size:15px;color:#4A5568}
+.fine b{color:#0B6B3A}.mild b,.hard b{color:#B4231B}.long b{color:#6B1A9A}.podcast b{color:#1E46A8}
+.stage{--h:clamp(190px,calc(100svh - 450px),350px);height:var(--h);position:relative;z-index:2;overflow:clip;overflow-clip-margin:12px;margin-top:-24px;pointer-events:none}
+#cactus{width:var(--h);height:var(--h);display:block;margin:auto;transform-origin:50% 100%}
+[data-face="2"]{animation:shake .5s}
+[data-face="3"]{animation:shake .32s infinite}
+[data-face="4"]{animation:shake .16s infinite}
+[data-face="5"]{animation:boom .5s,shake .1s .5s infinite}
+[data-face="6"],[data-face="8"]{animation:nod 3s ease-in-out infinite}
+[data-face="7"]{animation:nod 1s ease-in-out infinite}
+@keyframes shake{25%{transform:translateX(-1.2%) rotate(-.7deg)}75%{transform:translateX(1.2%) rotate(.7deg)}}
+@keyframes boom{0%{transform:scale(1.15,.7)}40%{transform:scale(.88,1.12)}}
+@keyframes nod{50%{transform:rotate(1.6deg) scaleY(.985)}}
+fieldset{border:0;margin:0;padding:0;min-width:0;display:grid;grid-template-columns:repeat(3,1fr);gap:6px}
+legend,.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+.topic{position:relative}
+.topic input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:pointer}
+.topic span{display:flex;align-items:center;justify-content:center;gap:4px;min-height:44px;padding:2px;border-radius:12px;background:#fff;font-size:15px;font-weight:700;line-height:1.1;box-shadow:0 3px 0 #4DAFB9}
+.topic input:checked+span{background:#1E46A8;color:#fff;box-shadow:0 3px 0 #122C6B}
+.topic input:focus-visible+span,:focus-visible{outline:3px solid #1E2430;outline-offset:2px}
+/* The slider is the voice message itself */
+.msg{direction:ltr;display:flex;align-items:center;gap:4px;margin:12px 0 10px;padding:4px;background:#DCF8C6;border-radius:16px;box-shadow:0 3px 0 #4DAFB9}
+.msg button{flex:none;width:44px;height:44px;border-radius:12px;background:#128C7E;color:#fff;font-size:26px;line-height:1}
+.wave{position:relative;flex:1;min-width:0;height:44px}
+.wave svg{position:absolute;inset:0;width:100%;height:100%}
+.wave input{position:absolute;inset:0;width:100%;height:100%;margin:0;background:none;appearance:none;-webkit-appearance:none;cursor:pointer;border-radius:8px;touch-action:pan-y}
+.wave input::-webkit-slider-thumb{-webkit-appearance:none;width:24px;height:24px;border-radius:50%;background:#0B6B5A;border:3px solid #fff;box-shadow:0 1px 4px #0006}
+.wave input::-moz-range-thumb{width:18px;height:18px;border-radius:50%;background:#0B6B5A;border:3px solid #fff;box-shadow:0 1px 4px #0006}
+#time{flex:none;width:54px;font-size:21px;font-weight:700;font-variant-numeric:tabular-nums}
+#go{display:block;width:100%;border-radius:14px;padding:7px;background:linear-gradient(#E0453B,#C92F27 55%);color:#fff;font-size:23px;box-shadow:inset 0 2px 1px #fff6,0 6px 0 #8E1C16,0 11px 13px #0b4a5255}
+#go:active{transform:translateY(4px);box-shadow:inset 0 2px 1px #fff6,0 2px 0 #8E1C16}
+.share{display:flex;background:#fff;border-radius:18px;box-shadow:0 5px 0 #4DAFB9}
+.share>*{flex:1 1 0;min-width:0;display:flex;flex-direction:column;align-items:center;gap:3px;padding:8px 2px 7px;background:none;color:#1E46A8;font-size:15px;font-weight:700;line-height:1.2;text-decoration:none;border-radius:18px}
+.share>*+*{border-inline-start:2px solid #DDF1F3;border-start-start-radius:0;border-end-start-radius:0}
+.share>:not(:last-child){border-start-end-radius:0;border-end-end-radius:0}
+.share>:active{background:#E9F7F8}
+.share svg{width:25px;height:25px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.share #wa{color:#0B6B3A}
+#wa svg{fill:#25D366;stroke:none}
+.share .off{opacity:.4;pointer-events:none}
+:focus-visible{outline:3px solid #1E2430;outline-offset:3px}
+.share :focus-visible{outline-offset:-3px}
+nav{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:18px 0 0}
+nav p{flex:1;margin:0;font-size:16px;line-height:1.25;text-align:start}
+nav a{width:44px;height:44px;border-radius:14px;display:grid;place-items:center;background:var(--c);box-shadow:inset 0 2px 1px #ffffff59,0 4px 0 var(--d)}
+nav a:active{transform:translateY(3px)}
+nav svg{width:23px;fill:#fff}
+.instagram{--c:radial-gradient(circle at 30% 107%,#FDF497 0 5%,#FD5949 45%,#D6249F 60%,#285AEB 92%);--d:#8E1C7B}
+.tiktok{--c:#010101;--d:#25F4EE}
+.tiktok svg{filter:drop-shadow(-1.3px -1px #25F4EE) drop-shadow(1.3px 1px #FE2C55)}
+.youtube{--c:#F00;--d:#A00000}
+.facebook{--c:#0866FF;--d:#0545AE}
+@media(max-width:340px){.share>*{font-size:13px}nav{gap:6px;margin-top:14px}nav p{font-size:14px;white-space:nowrap}nav a{width:38px;height:38px}}
+.share{margin-top:18px}
+@media(max-width:340px){.topic span{font-size:13px}main{padding-inline:12px}#out{font-size:17px}}
+#app{margin-top:14px;font-size:16px}
+#app summary{display:inline-block;padding:8px 14px;cursor:pointer;font-weight:700;text-decoration:underline;list-style:none}
+#app summary::-webkit-details-marker{display:none}
+#app p{margin:8px 0 0;text-align:start}
+@media(display-mode:standalone){#app{display:none}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<main>
+<h1>שופט ההודעות הקוליות</h1>
+<div id="out" aria-live="polite"></div>
+<div class="stage"><img id="cactus" width="640" height="640" src="faces/0.webp" alt=""></div>
+<fieldset id="topics"><legend>על מה הייתה ההודעה?</legend></fieldset>
+<div class="msg"><button id="less" aria-label="הודעה קצרה יותר">−</button>
+<div class="wave"><svg id="bars" viewBox="0 0 200 44" preserveAspectRatio="none" aria-hidden="true"></svg><input id="len" type="range" min="0" step="1" aria-label="אורך ההודעה"></div>
+<span id="time" aria-hidden="true"></span><button id="more" aria-label="הודעה ארוכה יותר">+</button></div>
+<button id="go">מה פסק הדין?</button>
+<div class="share" role="group" aria-label="שיתוף">
+<a class="off" id="wa" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></svg><span>שליחה לאשמים</span></a>
+<button class="off" id="copy" disabled><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="9" width="12" height="12" rx="2.5"/><path d="M5 15H4.5A1.5 1.5 0 0 1 3 13.5V4.5A1.5 1.5 0 0 1 4.5 3H13.5A1.5 1.5 0 0 1 15 4.5V5"/></svg><span>העתקה</span></button>
+<button id="friend"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 15V3M7.5 7.5 12 3l4.5 4.5M5 12v7a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-7"/></svg><span>שיתוף השופט</span></button>
+</div>
+<nav aria-label="עקבו אחרינו"><p>רוצים עוד דברים<br>מוזרים? <b>עקבו</b> 👈</p>
+<a class="instagram" href="https://www.instagram.com/heylamalo/" aria-label="Instagram" title="Instagram"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7.0301.084c-1.2768.0602-2.1487.264-2.911.5634-.7888.3075-1.4575.72-2.1228 1.3877-.6652.6677-1.075 1.3368-1.3802 2.127-.2954.7638-.4956 1.6365-.552 2.914-.0564 1.2775-.0689 1.6882-.0626 4.947.0062 3.2586.0206 3.6671.0825 4.9473.061 1.2765.264 2.1482.5635 2.9107.308.7889.72 1.4573 1.388 2.1228.6679.6655 1.3365 1.0743 2.1285 1.38.7632.295 1.6361.4961 2.9134.552 1.2773.056 1.6884.069 4.9462.0627 3.2578-.0062 3.668-.0207 4.9478-.0814 1.28-.0607 2.147-.2652 2.9098-.5633.7889-.3086 1.4578-.72 2.1228-1.3881.665-.6682 1.0745-1.3378 1.3795-2.1284.2957-.7632.4966-1.636.552-2.9124.056-1.2809.0692-1.6898.063-4.948-.0063-3.2583-.021-3.6668-.0817-4.9465-.0607-1.2797-.264-2.1487-.5633-2.9117-.3084-.7889-.72-1.4568-1.3876-2.1228C21.2982 1.33 20.628.9208 19.8378.6165 19.074.321 18.2017.1197 16.9244.0645 15.6471.0093 15.236-.005 11.977.0014 8.718.0076 8.31.0215 7.0301.0839m.1402 21.6932c-1.17-.0509-1.8053-.2453-2.2287-.408-.5606-.216-.96-.4771-1.3819-.895-.422-.4178-.6811-.8186-.9-1.378-.1644-.4234-.3624-1.058-.4171-2.228-.0595-1.2645-.072-1.6442-.079-4.848-.007-3.2037.0053-3.583.0607-4.848.05-1.169.2456-1.805.408-2.2282.216-.5613.4762-.96.895-1.3816.4188-.4217.8184-.6814 1.3783-.9003.423-.1651 1.0575-.3614 2.227-.4171 1.2655-.06 1.6447-.072 4.848-.079 3.2033-.007 3.5835.005 4.8495.0608 1.169.0508 1.8053.2445 2.228.408.5608.216.96.4754 1.3816.895.4217.4194.6816.8176.9005 1.3787.1653.4217.3617 1.056.4169 2.2263.0602 1.2655.0739 1.645.0796 4.848.0058 3.203-.0055 3.5834-.061 4.848-.051 1.17-.245 1.8055-.408 2.2294-.216.5604-.4763.96-.8954 1.3814-.419.4215-.8181.6811-1.3783.9-.4224.1649-1.0577.3617-2.2262.4174-1.2656.0595-1.6448.072-4.8493.079-3.2045.007-3.5825-.006-4.848-.0608M16.953 5.5864A1.44 1.44 0 1 0 18.39 4.144a1.44 1.44 0 0 0-1.437 1.4424M5.8385 12.012c.0067 3.4032 2.7706 6.1557 6.173 6.1493 3.4026-.0065 6.157-2.7701 6.1506-6.1733-.0065-3.4032-2.771-6.1565-6.174-6.1498-3.403.0067-6.156 2.771-6.1496 6.1738M8 12.0077a4 4 0 1 1 4.008 3.9921A3.9996 3.9996 0 0 1 8 12.0077"/></svg></a>
+<a class="tiktok" href="https://www.tiktok.com/@heylamalo" aria-label="TikTok" title="TikTok"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12.525.02c1.31-.02 2.61-.01 3.91-.02.08 1.53.63 3.09 1.75 4.17 1.12 1.11 2.7 1.62 4.24 1.79v4.03c-1.44-.05-2.89-.35-4.2-.97-.57-.26-1.1-.59-1.62-.93-.01 2.92.01 5.84-.02 8.75-.08 1.4-.54 2.79-1.35 3.94-1.31 1.92-3.58 3.17-5.91 3.21-1.43.08-2.86-.31-4.08-1.03-2.02-1.19-3.44-3.37-3.65-5.71-.02-.5-.03-1-.01-1.49.18-1.9 1.12-3.72 2.58-4.96 1.66-1.44 3.98-2.13 6.15-1.72.02 1.48-.04 2.96-.04 4.44-.99-.32-2.15-.23-3.02.37-.63.41-1.11 1.04-1.36 1.75-.21.51-.15 1.07-.14 1.61.24 1.64 1.82 3.02 3.5 2.87 1.12-.01 2.19-.66 2.77-1.61.19-.33.4-.67.41-1.06.1-1.79.06-3.57.07-5.36.01-4.03-.01-8.05.02-12.07z"/></svg></a>
+<a class="youtube" href="https://www.youtube.com/@heylamalo?sub_confirmation=1" aria-label="YouTube" title="YouTube"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/></svg></a>
+<a class="facebook" href="https://www.facebook.com/heylamalo" aria-label="Facebook" title="Facebook"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9.101 23.691v-7.98H6.627v-3.667h2.474v-1.58c0-4.085 1.848-5.978 5.858-5.978.401 0 .955.042 1.468.103a8.68 8.68 0 0 1 1.141.195v3.325a8.623 8.623 0 0 0-.653-.036 26.805 26.805 0 0 0-.733-.009c-.707 0-1.259.096-1.675.309a1.686 1.686 0 0 0-.679.622c-.258.42-.374.995-.374 1.752v1.297h3.919l-.386 2.103-.287 1.564h-3.246v8.245C19.396 23.238 24 18.179 24 12.044c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.628 3.874 10.35 9.101 11.647Z"/></svg></a>
+</nav>
+<details id="app">
+<summary>📲 רוצים אותי כאפליקציה?</summary>
+<p><b>אייפון:</b> פותחים בספארי, לוחצים על שיתוף (לפעמים הוא מתחבא מאחורי ⋯) ואז על "הוספה למסך הבית".</p>
+<p><b>אנדרואיד:</b> פותחים בכרום, לוחצים על ⋮ ואז על "הוספה למסך הבית".</p>
+<p><b>הגעתם מאינסטגרם או טיקטוק?</b> קודם פותחים את העמוד בדפדפן, דרך התפריט של האפליקציה.</p>
+</details>
+</main>
+<script>
+const URL_ = 'https://heylamalo.github.io/voice/';
+// allow: the longest fair message, in seconds. call: from here on he explodes and says `top`. phone: the joke is that it should have been a call.
+const TOPICS = [
+  { e: '🥛', n: 'לקנות חלב', top: 'זה ארוך יותר מהתור בסופר', allow: 5, call: 60, own: ['חלב. שלוש אותיות. ספרתי.', 'עד שהגענו לסוף, החלב החמיץ.', 'הפרה הייתה מסבירה את זה יותר מהר.'] },
+  { e: '🚗', n: 'אני בדרך', top: 'בזמן הזה כבר אפשר להגיע', allow: 4, call: 60, own: ['גם הפקקים היו קצרים יותר.', 'זה לא "אני בדרך". זה יומן מסע.', '"אני בדרך". הנה, שתי מילים. אפילו לא הזעתי.'] },
+  { e: '😴', n: 'חלמתי חלום', top: 'זה ארוך יותר מהלילה', allow: 15, call: 120, own: ['אם אני לא בחלום, אפשר לדלג.', 'ובאיזה שלב מתעוררים?', 'באמצע נרדמתי. חלמתי שזה נגמר.'] },
+  { e: '🌙', n: 'מה עושים הערב?', top: 'הערב כבר נגמר', allow: 8, call: 90, own: ['שאלה של שלוש מילים. ספרתי.', 'עד שהקשבתי, כולם כבר חזרו הביתה.', 'התשובה היא ספה. אפשר היה לכתוב.'] },
+  { e: '🎂', n: 'מזל טוב', top: 'זו כבר הופעה', allow: 20, call: 120, own: ['עד 120, אבל לא שניות.', 'הנרות כבר נמסו על העוגה.', 'עד סוף הברכה הגיע יום ההולדת הבא.'] },
+  { e: '🍲', n: 'מתכון', top: 'זה כבר ספר בישול', allow: 45, call: 240, own: ['ומי ירשום את כל זה עם ידיים בבצק?', 'חסר פה מרכיב אחד: קמצוץ של קיצור.', 'זה כבר נשרף לי בתנור.'] },
+  { e: '😤', n: 'ריב עם הבוס', top: 'על זה מדברים בטלפון', phone: true, allow: 60, call: 300, own: ['הבנתי, הבוס אשם. אפשר בכתב?', 'גם הבוס כבר הלך הביתה.', 'על שעות נוספות של הקשבה מגיע תשלום.'] },
+  { e: '🤷', n: 'סתם ככה', top: 'פשוט להתקשר', phone: true, allow: 10, call: 90, own: ['הקשבתי עד הסוף כדי לגלות שאין נושא.', 'חיפשתי את הנושא. הוא לא ענה.', 'אם אין מה להגיד, יש אימוג׳י.'] },
+  { e: '🤫', n: 'רכילות', allow: Infinity, call: Infinity },
+];
+const LINES = {
+  fine: ['קצר ולעניין. ככה עושים את זה.', 'שמעתי עד הסוף. זה לא קורה הרבה.', 'אין לי הערות. וזה מוזר לי.', 'אישור מיוחד מהקקטוס. לא להתרגל.', 'יפה. עכשיו ללמד את כל הקבוצה.', 'ככה נראית הודעה קולית עם גבולות.', 'הפרח שלי נפתח מרוב נחת.', 'לא הספקתי אפילו להתעצבן.', 'הגעתי לסוף לפני שנגמרה לי הסבלנות. שיא אישי.', 'הודעה לדוגמה. לתלות על המקרר.', 'חיפשתי על מה להתלונן. לא מצאתי.', 'חייכתי. מהר, לצלם.', 'אף קוץ לא זז.', 'אפשר להקליט. הפעם.'],
+  mild: ['יש מקלדת. היא ממש שם, למטה.', 'שלוש מילים היו סוגרות את הסיפור.', 'לחצתי על פליי ומיד הצטערתי.', 'עוד קצת וזה פודקאסט.', 'היה קטע טוב באמצע. זו הייתה השתיקה.', 'הקשבתי במהירות כפולה. עדיין ארוך.', 'מה, האצבעות בחופש?', 'גם אימוג׳י אחד היה מספיק.', 'זה לא כעס. זו אכזבה. טוב, גם כעס.', 'הקשבתי פעמיים. לא מצאתי סיבה.', 'תודה על ההקלטה. עכשיו בכתב, בבקשה.', 'יש לי קוצים יותר קצרים מזה.', 'אפשר לקבל תקציר?', 'הגבה שלי עלתה ולא ירדה מאז.'],
+  hard: ['יוצא לי קיטור מהאוזניים. ואין לי אוזניים.', 'ביקשתי מים. אני קקטוס.', 'באמצע הלכתי, חזרתי, ועוד לא הגענו לעניין.', 'ההודעה הזאת צריכה הפסקת פרסומות.', 'מישהו גנב לכם את המקלדת?', 'עם כל המילים האלה אפשר לפתוח ספרייה.', 'גם במהירות כפולה זה היה כפול מדי.', 'הקוצים שלי הזדקפו. כולם. ביחד.', 'אם יש לזה חלק שני, לא לשלוח.', 'הכובע שלי מתחיל להתחמם.', 'הטלפון שלי ביקש ממני להפסיק.', 'זו לא הודעה. זו עונה ראשונה.', 'על דבר כזה מזהירים מראש.', 'שורה אחת. זה כל מה שביקשתי. שורה אחת.'],
+  phone: ['יש כפתור ירוק עם טלפון. הוא לא קישוט.', 'בשיחה, הצד השני גם עונה. מומלץ בחום.', 'היה עדיף להתקשר. היה עדיף אפילו לבוא.', 'את הטלפון המציאו בדיוק בשביל זה.'],
+  long: ['זו לא הודעה קולית. זו הרצאה.', 'יהיה זמן לשאלות בסוף?', 'התפוצצתי אחרי חצי דקה. משם זה רק עשן.', 'הכובע שלי כבר בשכונה אחרת.', 'לזה כבר צריך תוכן עניינים.', 'הסוללה נגמרה לפני הנקודה.', 'קודם מתקשרים לכבאים. אחר כך אליי.', 'מישהו פה פתח תחנת רדיו.', 'אם כבר שידור חי, אז עם מוזיקה.', 'יש לזה גם גרסה עם כתוביות?'],
+  old: ['כשזה התחיל, עוד לא היה לי זקן.', 'הנכדים שלי ימשיכו להקשיב מכאן.', 'ההודעה נגמרה? איזו שנה עכשיו?', 'יצאתי לפנסיה באמצע.', 'אני זוכר את ההתחלה. היו זמנים.', 'יש לי קורי עכביש על הקוצים.', 'אפשר היה להתקשר, לבוא, ולהקים משפחה.', 'העכביש כבר סיים להקשיב. אני עוד לא.'],
+  podcast: ['ברוכים הבאים לפרק הראשון. והאחרון.', 'הפרק הזה בחסות אף אחד.', 'חמישה כוכבים. רק להפסיק להקליט.', 'יש פתיח, יש אמצע. סוף עוד לא מצאתי.', 'כבר שמתי אוזניות. אין דרך חזרה.', 'הקהל שלכם: אני. רק אני.', 'המאזין היחיד מבקש הפסקה.', 'חסר רק מיקרופון. הנה, הבאתי.', 'נפגשים בפרק הבא. בבקשה לא.', 'את הפרק הזה אפשר לשמוע בדרך לאילת. ובחזרה.'],
+  gossip: ['רגע, פופקורן. עכשיו מההתחלה.', 'על רכילות אין הגבלת זמן. זה החוק.', 'לא יפה לרכל. נו, ואז?', 'הקשבתי שלוש פעמים. בשביל המחקר.', 'זה לא ענייני. רק עוד פרט אחד. או עשרה.', 'חלק שני, בבקשה. היום.', 'סוף סוף הודעה עם תוכן.', 'אף אחד לא ישמע את זה ממני. להמשיך.', 'ביטלתי תוכניות בשביל ההודעה הזאת.', 'לאט לאט. לא לדלג על שום פרט.', 'הפופקורן נגמר. הסיפור לא.', 'ומה היו הפנים של כולם?!'],
+  teaser: ['זה הכול?! זה רק הטריילר!', 'רכילות לא מספרים בריצה. שוב, לאט.', 'קצר מדי! איפה הפרטים?', 'מי שמתחיל סיפור כזה חייב לסיים.', 'פתחתי פופקורן בשביל זה?'],
+};
+const HEAD = { fine: 'הקלטה מוצדקת', mild: 'בשביל זה הקלטה?', hard: 'אבל למה לא בהודעה?', podcast: 'כדאי כבר לפתוח פודקאסט' };
+const EMOJI = ['😌', '🤨', '😒', '😠', '🤬', '🌋', '👴', '🍿', '🎙️'];
+const ALT = ['הקקטוס מחייך', 'הקקטוס מרים גבה', 'הקקטוס מתעצבן', 'הקקטוס כתום מכעס וחורק שיניים', 'הקקטוס אדום ויוצא לו קיטור', 'הקקטוס מתפוצץ והכובע שלו עף', 'הקקטוס הזדקן, עם זקן לבן וקורי עכביש', 'הקקטוס מקשיב מרותק עם פופקורן', 'הקקטוס משועמם, עם אוזניות ומיקרופון, בשידור חי'];
+const OLD = 360, PODCAST = 600, TEASER = 30;
+
+function judge({ n, allow, call, own, top, phone }, sec) {
+  if (allow === Infinity) return { v: 'fine', face: 7, lines: sec < TEASER ? LINES.teaser : LINES.gossip };
+  if (sec <= allow) return { v: 'fine', face: 0, lines: LINES.fine };
+  if (sec >= PODCAST) return { v: 'podcast', face: 8, lines: [`הפודקאסט "${n}", עונה ראשונה, פרק ראשון.`, ...LINES.podcast] };
+  if (sec >= call) return sec >= OLD ? { v: 'long', head: top, face: 6, lines: LINES.old } : { v: 'long', head: top, face: 5, lines: phone ? [...LINES.phone, ...LINES.long] : LINES.long };
+  // four steps of anger between fair and far too long
+  const face = 1 + Math.floor(4 * Math.log(sec / allow) / Math.log(call / allow));
+  const v = face < 3 ? 'mild' : 'hard';
+  return { v, face, lines: [...own, ...LINES[v]] };
+}
+// every second up to a minute, then bigger and bigger steps up to 15 minutes
+const STOPS = []; for (let s = 1; s <= 900; s += s < 60 ? 1 : s < 120 ? 5 : s < 300 ? 15 : s < 600 ? 30 : 60) STOPS.push(s);
+const clock = s => `${s / 60 | 0}:${String(s % 60).padStart(2, '0')}`;
+const spoken = s => { const m = s / 60 | 0, r = s % 60; return [m && (m === 1 ? 'דקה' : m === 2 ? 'שתי דקות' : `${m} דקות`), r && (r === 1 ? 'שנייה אחת' : r === 2 ? 'שתי שניות' : `${r} שניות`)].filter(Boolean).join(' ו־'); };
+
+const $ = id => document.getElementById(id);
+let topic = TOPICS[0], verdict = '', recent = [];
+$('topics').insertAdjacentHTML('beforeend', TOPICS.map((t, i) => `<label class="topic"><input type="radio" name="t" value="${i}"${i ? '' : ' checked'}><span>${t.e} ${t.n}</span></label>`).join(''));
+$('bars').innerHTML = Array.from({ length: 34 }, (_, i) => { const h = 6 + 26 * Math.abs(Math.sin(i * 1.7) * Math.cos(i * .6)); return `<rect x="${i * 5.9 + 1.5}" y="${22 - h / 2}" width="3" height="${h}" rx="1.5"/>`; }).join('');
+$('len').max = STOPS.length - 1; $('len').value = STOPS.indexOf(5);
+[1, 2, 3, 4, 5, 6, 7, 8].forEach(i => { new Image().src = `faces/${i}.webp`; });
+
+const SOUNDS = ['0', '1', '2', '3', '4', '5', '6', '7', '8', 'tick'].map(n => new Audio(`sounds/${n}.mp3`));
+const TICK = 9;
+// Only after a tap or drag. The page works the same if the browser refuses to play.
+const play = i => { SOUNDS.slice(0, TICK).forEach(a => a.pause()); SOUNDS[i].currentTime = 0; SOUNDS[i].play().catch(() => {}); };
+const seconds = () => STOPS[$('len').value];
+function changed() {
+  const s = seconds(), { face } = judge(topic, s), c = $('cactus'), k = $('len').value / $('len').max * 34;
+  $('time').textContent = clock(s); $('len').setAttribute('aria-valuetext', spoken(s));
+  [...$('bars').children].forEach((b, i) => b.setAttribute('fill', i < k ? '#128C7E' : '#9CC9A5'));
+  if (c.dataset.face !== String(face)) { c.dataset.face = face; c.src = `faces/${face}.webp`; c.alt = ALT[face]; }
+  if (verdict || !$('out').textContent) { $('out').className = ''; $('out').textContent = 'קיבלתם הודעה קולית? בוחרים על מה היא הייתה, גוררים לאורך שלה, ואני אשפוט.'; }
+  $('go').textContent = 'מה פסק הדין?'; ready('');
+}
+function ready(text) {
+  verdict = text; $('copy').disabled = !text;
+  ['wa', 'copy'].forEach(id => $(id).classList.toggle('off', !text));
+  if (text) $('wa').href = 'https://wa.me/?text=' + encodeURIComponent(text); else $('wa').removeAttribute('href');
+}
+$('go').onclick = () => {
+  const s = seconds(), { v, face, lines, head = HEAD[v] } = judge(topic, s), fresh = lines.filter(l => !recent.includes(l));
+  const pool = fresh.length ? fresh : lines.filter(l => l !== recent.at(-1)), line = pool[Math.random() * pool.length | 0];
+  recent = [...recent.filter(l => l !== line), line]; if (!fresh.length) recent = [line];
+  play(face);
+  const limit = topic.allow === Infinity ? 'מותר: בלי הגבלה' : `מותר: עד ${spoken(topic.allow)}`;
+  const el = (tag, t) => Object.assign(document.createElement(tag), { textContent: t });
+  $('out').className = v; $('out').replaceChildren(el('b', head), el('span', line), el('small', limit));
+  $('go').textContent = 'לא מסכימים? ערעור!';
+  ready(`${EMOJI[face]} *${head}*\nההודעה הקולית שלך (${topic.n} ${topic.e}, ${clock(s)}) הגיעה לקקטוס.\n"${line}"\n🌵 ${URL_}`);
+};
+$('len').oninput = () => { changed(); play(TICK); };
+$('topics').onchange = e => { topic = TOPICS[e.target.value]; changed(); play(TICK); };
+[['less', -1], ['more', 1]].forEach(([id, d]) => { $(id).onclick = () => { $('len').value = +$('len').value + d; changed(); play(TICK); }; });
+async function copy(text, button) {
+  let ok = true;
+  try { await navigator.clipboard.writeText(text); } catch { // some in-app browsers block the clipboard, the old way still works there
+    const t = document.body.appendChild(Object.assign(document.createElement('textarea'), { value: text, style: 'position:fixed;top:0;opacity:0' }));
+    t.select(); ok = document.execCommand('copy'); t.remove();
+  }
+  const label = button.querySelector('span'); label.dataset.is ??= label.textContent;
+  label.textContent = ok ? 'הועתק!' : 'לא הצליח'; clearTimeout(button.timer);
+  button.timer = setTimeout(() => { label.textContent = label.dataset.is; delete label.dataset.is; }, 1500);
+}
+$('copy').onclick = () => copy(verdict, $('copy'));
+$('friend').onclick = () => {
+  const text = 'מצאתי קקטוס ששופט הודעות קוליות 🌵';
+  if (navigator.share) navigator.share({ text, url: URL_ }).catch(e => { if (e.name !== 'AbortError') copy(`${text} ${URL_}`, $('friend')); });
+  else copy(`${text} ${URL_}`, $('friend'));
+};
+// Chrome on Android can install in one tap. Everyone else gets the written steps.
+let install;
+addEventListener('beforeinstallprompt', e => { e.preventDefault(); install = e; });
+$('app').firstElementChild.onclick = e => { if (install) { e.preventDefault(); install.prompt(); install = null; } };
+changed();
+</script>
+</body>
+</html>
