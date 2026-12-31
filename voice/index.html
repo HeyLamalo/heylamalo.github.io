@@ -9,12 +9,12 @@
 <meta property="og:title" content="שופט ההודעות הקוליות 🌵">
 <meta property="og:description" content="קיבלתם הודעה קולית? הקקטוס יחליט אם זה היה שווה הקלטה.">
 <meta property="og:url" content="https://heylamalo.github.io/voice/">
-<meta property="og:image" content="https://heylamalo.github.io/voice/share.jpg">
+<meta property="og:image" content="https://heylamalo.github.io/voice/share.jpg?v=2">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <link rel="manifest" href="app.webmanifest">
 <link rel="apple-touch-icon" href="app-180.png">
-<meta name="apple-mobile-web-app-title" content="שופט הודעות">
+<meta name="apple-mobile-web-app-title" content="שופט הקלטות">
 <meta name="theme-color" content="#7FD6DC">
 <link rel="icon" href="../cactus.png">
 <style>
@@ -129,7 +129,7 @@ const URL_ = 'https://heylamalo.github.io/voice/';
 // say: how the objection message describes it.
 // allow: the longest fair message, in seconds. call: from here on he explodes and says `top`. phone: the joke is that it should have been a call.
 const TOPICS = [
-  { e: '🥛', n: 'לקנות חלב', say: 'כדי לבקש חלב', top: 'זה ארוך יותר מהתור בסופר', allow: 5, call: 60, own: ['חלב. שלוש אותיות. ספרתי.', 'עד שהגענו לסוף, החלב החמיץ.', 'הפרה הייתה מסבירה את זה יותר מהר.'] },
+  { e: '🛒', n: 'קניות בסופר', say: 'על קניות בסופר', top: 'זה ארוך יותר מהתור בסופר', allow: 5, call: 60, own: ['לחם, חלב, ביצים. שלוש מילים. ספרתי.', 'עד שהגענו לסוף, החלב החמיץ.', 'הסופר כבר נסגר. ההודעה עוד לא.'] },
   { e: '🚗', n: 'אני בדרך', say: 'כדי להגיד שאני בדרך', top: 'בזמן הזה כבר אפשר להגיע', allow: 4, call: 60, own: ['גם הפקקים היו קצרים יותר.', 'זה לא "אני בדרך". זה יומן מסע.', '"אני בדרך". הנה, שתי מילים. אפילו לא הזעתי.'] },
   { e: '😴', n: 'חלמתי חלום', say: 'על החלום שחלמתי', top: 'זה ארוך יותר מהלילה', allow: 15, call: 120, own: ['אם אני לא בחלום, אפשר לדלג.', 'ובאיזה שלב מתעוררים?', 'באמצע נרדמתי. חלמתי שזה נגמר.'] },
   { e: '🌙', n: 'מה עושים הערב?', say: 'כדי לשאול מה עושים הערב', top: 'הערב כבר נגמר', allow: 8, call: 90, own: ['שאלה של שלוש מילים. ספרתי.', 'עד שהקשבתי, כולם כבר חזרו הביתה.', 'התשובה היא ספה. אפשר היה לכתוב.'] },
