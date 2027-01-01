@@ -71,6 +71,7 @@ li::before{content:counter(n);position:absolute;inset-inline-start:0;top:-1px;wi
 .how .sign{background:#FFC531}
 .ask{margin:52px 0 0;text-align:center}
 video{display:block;width:100%;height:auto;aspect-ratio:9/16;border-radius:16px;background:var(--light)}
+.clip button{display:block;width:100%;min-height:44px;margin-top:8px;border:0;border-radius:14px;background:#FFC531;color:var(--ink);font:700 16px Rubik,system-ui,sans-serif;cursor:pointer}
 .one{max-width:240px;margin:auto}
 .two{display:grid;grid-template-columns:1fr 1fr;gap:12px;max-width:440px;margin:auto}
 .two h3{margin:0 0 6px;font-size:19px;text-align:center}
@@ -125,7 +126,7 @@ small{display:block;font-size:15px;line-height:1.45}
 <details class="how" id="skill">
 <summary><div><h2>סקיל לקלוד</h2></div><span class="sign"></span></summary>
 <div class="in">
-<div class="one"><video src="how/skill.mp4" poster="how/skill.webp" muted loop playsinline preload="none" aria-label="גוררים את קובץ הסקיל לצ'אט חדש בקלוד וכותבים לו להפעיל"></video></div>
+<div class="one"><div class="clip"><video src="how/skill.mp4" poster="how/skill.webp" muted loop playsinline preload="none" aria-label="גוררים את קובץ הסקיל לצ'אט חדש בקלוד וכותבים לו להפעיל"></video><button type="button">🔊 קול</button></div></div>
 <ol>
 <li>מורידים את הסקיל במחשב.</li>
 <li>גוררים אותו לצ'אט חדש בקלוד.</li>
@@ -136,8 +137,8 @@ small{display:block;font-size:15px;line-height:1.45}
 <details class="how" id="app">
 <summary><div><h2>אפליקציה בטלפון</h2></div><span class="sign"></span></summary>
 <div class="in two">
-<div><h3>אייפון</h3><video src="how/iphone.mp4" poster="how/iphone.webp" muted loop playsinline preload="none" aria-label="בספארי: שיתוף, הוספה למסך הבית"></video><p>פותחים בספארי, <b>שיתוף</b>, <b>הוספה למסך הבית</b>.</p></div>
-<div><h3>אנדרואיד</h3><video src="how/android.mp4" poster="how/android.webp" muted loop playsinline preload="none" aria-label="בכרום: שלוש נקודות, הוספה למסך הבית"></video><p>פותחים בכרום, <b>שלוש נקודות</b>, <b>הוספה למסך הבית</b>.</p></div>
+<div><h3>אייפון</h3><div class="clip"><video src="how/iphone.mp4" poster="how/iphone.webp" muted loop playsinline preload="none" aria-label="בספארי: שיתוף, הוספה למסך הבית"></video><button type="button">🔊 קול</button></div><p>פותחים בספארי, <b>שיתוף</b>, <b>הוספה למסך הבית</b>.</p></div>
+<div><h3>אנדרואיד</h3><div class="clip"><video src="how/android.mp4" poster="how/android.webp" muted loop playsinline preload="none" aria-label="בכרום: שלוש נקודות, הוספה למסך הבית"></video><button type="button">🔊 קול</button></div><p>פותחים בכרום, <b>שלוש נקודות</b>, <b>הוספה למסך הבית</b>.</p></div>
 </div>
 </details>
 </main>
@@ -145,8 +146,15 @@ small{display:block;font-size:15px;line-height:1.45}
 // clips play only while their block is open; people who asked for less motion get a play button instead
 const still = matchMedia('(prefers-reduced-motion:reduce)').matches;
 document.querySelectorAll('.how').forEach(d => d.addEventListener('toggle', () => d.querySelectorAll('video').forEach(v => {
-  if (still) v.controls = true; else if (d.open) v.play().catch(() => v.controls = true); else v.pause();
+  if (still) v.controls = true; else if (d.open) v.play().catch(() => v.controls = true); else { v.pause(); sound(v, false); }
 })));
+// phones only start a clip by itself when it is silent, so the voice waits for a tap
+const sound = (v, on) => { v.muted = !on; v.nextElementSibling.textContent = on ? '🔇 בלי קול' : '🔊 קול'; };
+document.querySelectorAll('.clip button').forEach(b => b.onclick = () => {
+  const v = b.previousElementSibling, on = v.muted;
+  document.querySelectorAll('.clip video').forEach(o => sound(o, on && o === v));
+  if (on) { v.currentTime = 0; v.play().catch(() => {}); }
+});
 const openLinked = () => { const d = document.getElementById(location.hash.slice(1)); if (d?.matches('.how')) d.open = true; };
 addEventListener('hashchange', openLinked); openLinked();
 </script>
