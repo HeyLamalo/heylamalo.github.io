@@ -66,11 +66,21 @@ li::before{content:counter(n);position:absolute;inset-inline-start:0;top:-1px;wi
 .btn:active{transform:translateY(5px);box-shadow:inset 0 2px 1px #fff6,0 0 0 #8E1C16}
 .phone{display:none;padding:12px 14px;border-radius:12px;background:#FFF0C2}
 @media(max-width:760px){.phone{display:block}}
+.how{--face:#fff;--edge:#9CCFD3;scroll-margin-top:16px;margin-top:18px}
+.how summary{min-height:0;padding:14px 18px}
+.how .sign{background:#FFC531}
+.ask{margin:52px 0 0;text-align:center}
+video{display:block;width:100%;height:auto;aspect-ratio:9/16;border-radius:16px;background:var(--light)}
+.one{max-width:240px;margin:auto}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:12px;max-width:440px;margin:auto}
+.two h3{margin:0 0 6px;font-size:19px;text-align:center}
+.two p{margin:8px 0 0;font-size:16px;line-height:1.4}
 small{display:block;font-size:15px;line-height:1.45}
 :focus-visible{outline:3px solid var(--ink);outline-offset:4px}
 @media(max-width:380px){nav{gap:7px}nav a{width:44px;height:44px}summary,.row{padding-right:112px;gap:8px}summary>img,.row>img{width:104px;height:104px;top:-12px}h2{font-size:23px}}
 @media(prefers-reduced-motion:reduce){*,::details-content{transition:none!important}}
 </style>
+<script type="module" src="stats.js"></script>
 </head>
 <body>
 <h1><img src="hero-v2.webp" width="2000" height="1200" alt="HeyLamalo"></h1>
@@ -109,6 +119,36 @@ small{display:block;font-size:15px;line-height:1.45}
 <small>פרויקט של אוהדים. לא קשור ל-NBA, לפורטלנד, לדני אבדיה או ל-Anthropic.</small>
 </div>
 </details>
+
+<!-- General how-to for every idea. Link straight to one: /#skill or /#app. The clips are cut from our own videos. -->
+<h2 class="ask">איך מתקינים?</h2>
+<details class="how" id="skill">
+<summary><div><h2>סקיל לקלוד</h2></div><span class="sign"></span></summary>
+<div class="in">
+<div class="one"><video src="how/skill.mp4" poster="how/skill.webp" muted loop playsinline preload="none" aria-label="גוררים את קובץ הסקיל לצ'אט חדש בקלוד וכותבים לו להפעיל"></video></div>
+<ol>
+<li>מורידים את הסקיל במחשב.</li>
+<li>גוררים אותו לצ'אט חדש בקלוד.</li>
+<li>כותבים: <strong>תפעיל את הסקיל</strong></li>
+</ol>
+</div>
+</details>
+<details class="how" id="app">
+<summary><div><h2>אפליקציה בטלפון</h2></div><span class="sign"></span></summary>
+<div class="in two">
+<div><h3>אייפון</h3><video src="how/iphone.mp4" poster="how/iphone.webp" muted loop playsinline preload="none" aria-label="בספארי: שיתוף, הוספה למסך הבית"></video><p>פותחים בספארי, <b>שיתוף</b>, <b>הוספה למסך הבית</b>.</p></div>
+<div><h3>אנדרואיד</h3><video src="how/android.mp4" poster="how/android.webp" muted loop playsinline preload="none" aria-label="בכרום: שלוש נקודות, הוספה למסך הבית"></video><p>פותחים בכרום, <b>שלוש נקודות</b>, <b>הוספה למסך הבית</b>.</p></div>
+</div>
+</details>
 </main>
+<script>
+// clips play only while their block is open; people who asked for less motion get a play button instead
+const still = matchMedia('(prefers-reduced-motion:reduce)').matches;
+document.querySelectorAll('.how').forEach(d => d.addEventListener('toggle', () => d.querySelectorAll('video').forEach(v => {
+  if (still) v.controls = true; else if (d.open) v.play().catch(() => v.controls = true); else v.pause();
+})));
+const openLinked = () => { const d = document.getElementById(location.hash.slice(1)); if (d?.matches('.how')) d.open = true; };
+addEventListener('hashchange', openLinked); openLinked();
+</script>
 </body>
 </html>
